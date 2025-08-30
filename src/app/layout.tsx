@@ -2,10 +2,18 @@
 
 import './globals.css';
 import { Inter } from 'next/font/google';
-// حيد هذا: import Head from 'next/head';
-import Script from 'next/script'; // استورد Script من 'next/script'
+import Script from 'next/script'; // Import Script component from next/script
 
 const inter = Inter({ subsets: ['latin'] });
+
+// The metadata API is used to handle title, description, and icons
+export const metadata = {
+  title: 'PDF361',
+  description: 'Your trusted PDF tools',
+  icons: {
+    icon: '/favicon.ico',
+  },
+};
 
 export default function RootLayout({
   children,
@@ -14,25 +22,25 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.className}>
-      {/* هنا غنحطو كود AdSense باستخدام Script component */}
-      <Script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2700291251174134"
-        crossOrigin="anonymous"
-        strategy="afterInteractive" // هاد الخاصية مهمة باش يتأكد الكود كيتحمل بشكل صحيح
-      />
-
-      {/* باقي الـ Head elements (Meta tags, links) كيبقاو هنا إلى عندك */}
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16" />
-        {/* أي Meta tags أخرى أو روابط CSS */}
-      </head>
       <body>
-        {children} {/* هذا هو المحتوى ديال الصفحات ديالك */}
+        {/* Place the Google tag script here, inside the <body> */}
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=AW-17520470316"
+          strategy="afterInteractive" // This helps with performance
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          
+            gtag('config', 'AW-17520470316');
+          `}
+        </Script>
 
-        {/* ... Footer ديالك ... */}
+        {children} {/* This is your page content */}
+        
         <footer className="bg-gray-800 text-white py-6 mt-12">
           <div className="container mx-auto px-4 text-center">
             <nav className="mb-4">
